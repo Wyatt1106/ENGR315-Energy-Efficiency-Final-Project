@@ -1,0 +1,40 @@
+{
+  "n": 768,
+  "height_summary": [
+    {
+      "height": 3.5,
+      "count": 384,
+      "mean_heating": 13.338505208333332,
+      "sd_heating": 2.671757431996723
+    },
+    {
+      "height": 7.0,
+      "count": 384,
+      "mean_heating": 31.275885416666668,
+      "sd_heating": 5.954588966695629
+    }
+  ],
+  "mean_difference_high_minus_low": 17.937380208333334,
+  "percent_difference_relative_to_low": 134.4781887338232,
+  "welch_t": 53.85712746162262,
+  "welch_p": 2.336039434039696e-217,
+  "overlapping_surface_areas": [],
+  "within_height_fits": [
+    {
+      "height": 3.5,
+      "slope": 0.03047962827988339,
+      "intercept": -9.437397023809531,
+      "r": 0.4779564742026514,
+      "r_squared": 0.22844239123222954,
+      "rmse": 2.3437699412977726
+    },
+    {
+      "height": 7.0,
+      "slope": 0.057104045189504106,
+      "intercept": -2.7676428571427003,
+      "r": 0.46393823179464466,
+      "r_squared": 0.2152386829207431,
+      "rmse": 5.268104205024095
+    }
+  ]
+}

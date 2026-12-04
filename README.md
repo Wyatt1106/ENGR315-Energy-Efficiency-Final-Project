@@ -1,26 +1,15 @@
 # How Building Design Affects Energy Efficiency
 
-**Course:** JMU ENGR 315 — Computational Methods in Engineering  
-**Team:** The Energizing Engineers
-
-**Contributors:**
-- Wyatt Price
-- Bryson Vaughan
-- Luke Cianciotti
+**JMU ENGR 315 | The Energizing Engineers**  
+**Team:** Wyatt Price, Bryson Vaughan, Luke Cianciotti
 
 ## Objective and Motivation
 
-Our project investigates how building design relates to the energy needed for heating and cooling. Engineers make many decisions about building shape, height, orientation, and window area. We want to understand how these features relate to heating and cooling requirements and which relationships could help guide more energy-efficient designs.
+We wanted to understand how building design relates to heating and cooling requirements. Engineers choose building geometry, window area, and orientation, so we investigated relationships that could help them evaluate energy performance. Our conclusions apply to the simulated designs in this dataset.
 
-We will use Python to organize the data, calculate statistics, perform data fitting, and create plots that answer three selected research questions.
+## Dataset and Context
 
-## Dataset
-
-We are using the **Energy Efficiency** dataset created by Athanasios Tsanas and Angeliki Xifara and published through the UCI Machine Learning Repository.
-
-The researchers used Ecotect software to simulate 768 building configurations based on 12 basic building shapes. These configurations vary in their design features and corresponding heating and cooling loads.
-
-The dataset contains eight input variables and two output variables:
+We used the Energy Efficiency dataset by Athanasios Tsanas and Angeliki Xifara, available from the [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/242/energy+efficiency). Ecotect simulations of 12 basic building shapes produced 768 configurations. The file contains eight design inputs and two outputs. These are simulations, rather than measured annual utility bills.
 
 | Column | Variable |
 |---|---|
@@ -29,298 +18,183 @@ The dataset contains eight input variables and two output variables:
 | X3 | Wall area |
 | X4 | Roof area |
 | X5 | Overall height |
-| X6 | Orientation |
-| X7 | Glazing area |
+| X6 | Orientation category code |
+| X7 | Glazing area fraction |
 | X8 | Glazing area distribution |
 | Y1 | Heating load |
 | Y2 | Cooling load |
 
-The dataset contains 768 complete rows. In Phase II, the Question 3 script verified that all 768 heating/cooling pairs are numeric and finite, with no rows excluded.
+We retain the original category codes for orientation. The UCI variable table leaves physical units unspecified, so load and geometric axes use dataset units. We do not assume that the loads represent annual energy consumption.
 
-**Dataset and download:**  
-https://archive.ics.uci.edu/dataset/242/energy+efficiency
+## Research Questions
 
-The source file is available in Excel format. We will read it directly with Python or convert it to CSV if needed.
+1. **How does overall building height affect heating load when considering the building's surface area?** Expected answer: height-group statistics and surface-area trends within each height group.
+2. **How does glazing affect cooling load across different building orientations?** Expected answer: mean cooling loads and separate fitted equations for each orientation.
+3. **What relationship exists between heating load and cooling load?** Expected answer: correlation, a fitted equation, R-squared, and prediction errors.
 
-## Research Questions and Expected Answers
+## Run the Project
 
-### Question 1
-**How does overall building height affect heating load when considering the building's surface area?**
-
-We will compare heating loads between height groups and examine the relationship between surface area and heating load within those groups.
-
-**Expected answer format:** A table of group statistics, a comparison of mean heating loads, and plots showing heating load against surface area for each height group.
-
-**Potential benefit:** Help explain how building height and exposed surface area relate to heating requirements.
-
-### Question 2
-**How does glazing affect cooling load across different building orientations?**
-
-We will compare cooling loads across glazing areas and orientations and fit models describing these relationships.
-
-**Expected answer format:** Group averages, fitted equations for each orientation, measures of fit quality, and plots comparing the relationships.
-
-**Potential benefit:** Help identify how window area and orientation relate to cooling requirements.
-
-### Question 3
-**What relationship exists between heating load and cooling load?**
-
-We will determine whether simulated buildings with higher heating loads also tend to have higher cooling loads.
-
-**Expected answer format:** A correlation coefficient, a fitted linear equation, an R-squared value, and a scatterplot with a fitted line.
-
-**Potential benefit:** Help explain whether heating and cooling requirements tend to increase together.
-
-## Introduction and Context
-
-Heating load and cooling load represent the heating and cooling requirements of the simulated building configurations.
-
-This dataset contains simulated designs rather than measurements from occupied buildings. Our conclusions will describe relationships within these simulations. We will avoid claiming that a single design feature independently causes a change in energy use.
-
-## Implementation Details
-
-### Data Preparation
-
-Before answering the questions, we will:
-
-1. Load the dataset using pandas.
-2. Check the column names, data types, and number of rows.
-3. Remove empty spreadsheet rows or columns if present.
-4. Check for missing values and duplicate configurations before deciding whether any records should be removed.
-5. Rename columns with descriptive names to make the code easier to understand.
-6. Confirm variable units and category meanings using the dataset documentation.
-7. Group and filter the data as needed for each question.
-8. Document any changes so the analysis can be reproduced.
-
-### Question 1: Height, Surface Area, and Heating Load
-
-**Variables:**
-- X5: Overall height
-- X2: Surface area
-- Y1: Heating load
-
-**Methods:**
-- Group the building configurations by overall height.
-- Calculate heating-load statistics for each height group.
-- Group by both height and surface area to examine how heating load varies across the available combinations.
-- Plot heating load against surface area, distinguishing the height groups.
-- Use a two-sided Welch's t-test as an exploratory comparison of mean heating loads between the two height groups.
-
-**Statistical hypotheses:**
-- Null hypothesis: The two height groups have equal mean heating loads.
-- Alternative hypothesis: The two height groups have different mean heating loads.
-- Significance level: 0.05.
-
-**Metrics:**
-- Number of configurations in each group
-- Mean heating load
-- Standard deviation
-- Difference between group means
-- t-statistic and p-value
-
-**Tools:**
-- pandas for filtering and grouping
-- NumPy for numerical calculations
-- SciPy for Welch's t-test
-- Matplotlib for plotting
-
-**Plots:**
-- Boxplot of heating load by building height
-- Scatterplot of surface area versus heating load, colored by height
-
-**Interpretation limits:**
-The height-group t-test does not control for surface area or other design variables. We will check which surface-area values occur within each height group and avoid interpreting the group difference as the independent effect of height. Repeated configurations based on the same building shapes also limit the independence of observations, so the test will be interpreted cautiously.
-
-### Question 2: Glazing, Orientation, and Cooling Load
-
-**Variables:**
-- X7: Glazing area
-- X6: Orientation
-- Y2: Cooling load
-
-**Methods:**
-- Group the data by glazing area and orientation.
-- Calculate the mean and standard deviation of cooling load for each combination.
-- Fit a linear relationship between glazing area and cooling load separately for each orientation.
-- Compare the fitted slopes and fit quality across orientations.
-- Inspect residuals to assess whether a straight-line model adequately describes the relationship.
-
-**Metrics:**
-- Mean cooling load for each glazing-area and orientation combination
-- Standard deviation and group counts
-- Fitted slope and intercept for each orientation
-- R-squared
-- Root mean squared error
-
-**Tools:**
-- pandas for grouping and summaries
-- NumPy for error calculations
-- SciPy for linear regression
-- Matplotlib for plots
-
-**Plots:**
-- Mean cooling load versus glazing area, with a separate line for each orientation
-- Scatterplots with fitted regression lines
-- Residual plots to check model fit
-
-**Interpretation limits:**
-Other building features also vary across the dataset. These comparisons describe the available configurations and will not establish an independent causal effect of glazing or orientation.
-
-### Question 3: Heating Load and Cooling Load
-
-**Variables:**
-- Y1: Heating load
-- Y2: Cooling load
-
-**Methods:**
-- Create a scatterplot with heating load on the horizontal axis and cooling load on the vertical axis.
-- Calculate Pearson's correlation coefficient.
-- Fit a linear model predicting cooling load from heating load.
-- Evaluate the model using R-squared, root mean squared error, and residual plots.
-
-**Model form:**
-
-Cooling load = slope × heating load + intercept
-
-**Metrics:**
-- Pearson correlation coefficient
-- Fitted slope and intercept
-- R-squared
-- Root mean squared error
-
-**Tools:**
-- pandas for selecting data
-- NumPy for numerical calculations
-- SciPy for correlation and linear regression
-- Matplotlib for plotting
-
-**Plots:**
-- Scatterplot of heating load versus cooling load with a fitted line
-- Residual plot
-
-**Interpretation limits:**
-A correlation between heating and cooling loads does not mean that one causes the other. Both may be related to shared building-design features.
-
-### Planned Python Packages
-
-- **pandas:** Read, clean, filter, and group the dataset.
-- **NumPy:** Perform numerical calculations.
-- **SciPy:** Perform statistical tests, correlation analysis, and linear regression.
-- **Matplotlib:** Create labeled figures.
-- **openpyxl:** Support reading the original Excel file if needed.
-
-At least two research questions will use statistical analysis or data fitting, as required by the project instructions.
-
-## Phase II Progress
-
-Question 3 has been implemented and run on all 768 configurations. Questions 1 and 2 remain planned work. This phase completes one question/method pair using correlation and linear data fitting.
-
-## Running the Question 3 Analysis
-
-Use Python 3 with the packages listed in `requirements.txt`. From a terminal in the repository folder, run:
+Keep the folder structure from this repository. Install Python 3 and open a terminal in the repository folder:
 
 ```bash
 python -m pip install -r requirements.txt
+python run_all.py
+```
+
+On Windows, use `py` instead of `python` if needed. To run one question:
+
+```bash
+python question1_analysis.py
+python question2_analysis.py
 python question3_analysis.py
 ```
 
-The script locates the dataset relative to its own location, so it does not require a computer-specific file path. No dataset download is needed when the provided `data` folder is present.
+The programs locate `data/ENB2012_data.xlsx` relative to the scripts. No personal computer paths or network downloads are required. Figures save automatically in `results`; open the PNG files to view them. Question 3 also supports `python question3_analysis.py --show`.
 
-Required files:
-- `question3_analysis.py`: loads the data, calculates metrics, prints answers, and saves outputs.
-- `requirements.txt`: required Python packages.
-- `data/ENB2012_data.xlsx`: original UCI dataset, shared under CC BY 4.0 with attribution below.
+## Implementation Details
 
-Generated files:
-- `results/question3_output.txt`: exact printed analysis report.
-- `results/question3_output.png`: image of that printed report.
-- `results/question3_plots.png`: scatterplot with fitted line and residual plot.
-- `results/question3_predictions.csv`: observed loads, fitted cooling loads, and residuals.
+### Data Checks and Tools
 
-Open the PNG files to view the graphs, or run `python question3_analysis.py --show` to open the saved plot in an image viewer.
+`analysis_common.py` reads the spreadsheet using pandas and openpyxl, verifies the ten expected headers, removes completely empty spreadsheet padding, and checks numeric values and duplicate input configurations. Invalid data cause a clear error so they cannot silently change our results. All 768 original rows pass these checks. The original Question 3 script also checks its two target columns.
 
-### Implemented Method
+We use pandas for grouping, NumPy for calculations, SciPy for Welch's t-test and linear least-squares fitting, and Matplotlib for labeled figures. Each question prints its metrics and saves a readable text report, an image of the printed output, plots, and relevant CSV files.
 
-The script reads Y1 (heating load) and Y2 (cooling load), checks that both columns exist, and checks the values for missing, non-numeric, or non-finite entries. It retains repeated load pairs because different configurations can have the same loads. It also reports duplicate full records. No rows needed removal in this run, and no duplicate full records were found.
+### Question 1 Method
 
-SciPy's `linregress` fits cooling load as a linear function of heating load and provides the Pearson correlation coefficient. NumPy calculates residuals, R-squared, and root mean squared error. Matplotlib creates the plots.
+Group heating loads by height and calculate count, mean, and sample standard deviation. Then calculate heating-load means at each available height/surface-area combination and fit heating load against surface area separately within each height group. Report slope, R-squared, and RMSE.
 
-The UCI variable table does not specify units for heating and cooling loads. Accordingly, outputs use original dataset units rather than assuming a physical unit.
+As proposed in Phase I, also report an **exploratory two-sided Welch's t-test** comparing the height groups. H0: the two groups have equal population mean heating loads. Ha: they differ. Alpha = 0.05. The repeated simulated designs do not meet a simple independent-random-sample interpretation, so its p-value is not the basis for a causal height claim.
 
-## Results (Answers to the Questions)
+### Question 2 Method
 
-### Question 3: What relationship exists between heating load and cooling load?
+Group by glazing fraction and orientation code. Calculate group count, mean cooling load, and sample standard deviation. Fit `cooling = slope * glazing + intercept` to all individual rows separately for each orientation. Report slope, intercept, Pearson r, R-squared, and RMSE. Plot group means, individual loads and fitted lines, and residuals.
+
+The mean plot summarizes designs, while the regression evaluates how much individual variation glazing alone describes. Other design features and glazing distributions remain mixed within these groups. These descriptive comparisons do not test a statistically significant glazing-orientation interaction.
+
+### Question 3 Method
+
+Fit `cooling = slope * heating + intercept` to all 768 load pairs. Calculate Pearson r, R-squared, and RMSE, and plot the data, fitted line, and residuals. RMSE = square root of the mean squared residual. R-squared = 1 minus residual sum of squares divided by total sum of squares.
+
+Questions 2 and 3 both use data fitting, satisfying the requirement that at least two questions use statistical analysis, fitting, or signal processing.
+
+## Results and Conclusions
+
+### Question 1: Height and Surface Area
+
+| Height (dataset units) | Count | Mean heating load | Sample standard deviation |
+|---|---:|---:|---:|
+| 3.5 | 384 | 13.338505 | 2.671757 |
+| 7.0 | 384 | 31.275885 | 5.954589 |
+
+The higher-height configurations average **17.937380 more heating-load units**, or **134.48% higher** relative to the lower-height group.
+
+| Height | Within-group surface-area slope | R-squared | RMSE |
+|---|---:|---:|---:|
+| 3.5 | 0.030480 | 0.228442 | 2.343770 |
+| 7.0 | 0.057104 | 0.215239 | 5.268104 |
+
+The exploratory Welch test gives t = 53.857127 and p = 2.336039e-217. At alpha = 0.05, the conventional independent-sample calculation rejects equal means. Related simulated designs and confounding limit that interpretation.
+
+**Answer:** Taller configurations have higher mean heating loads in these simulations, and heating load generally increases with surface area within each height group. However, the surface-area ranges do not overlap: 686.0-808.5 in the lower group and 514.5-661.5 in the higher group. We therefore cannot isolate height's effect at the same surface area. The result supports an association, not an independent causal height effect.
+
+![Question 1 plots](results/question1_plots.png)
+
+![Question 1 printed metrics](results/question1_output.png)
+
+[Text output](results/question1_output.txt) | [Height summary](results/question1_height_summary.csv) | [Surface-area summary](results/question1_surface_summary.csv) | [Within-height fits](results/question1_surface_fits.csv)
+
+### Question 2: Glazing and Orientation
+
+| Glazing fraction | Orientation 2 | Orientation 3 | Orientation 4 | Orientation 5 |
+|---|---:|---:|---:|---:|
+| 0.00 | 20.2800 | 18.9417 | 18.9208 | 20.6825 |
+| 0.10 | 22.9977 | 22.7460 | 22.8125 | 23.1860 |
+| 0.25 | 24.8642 | 24.6717 | 24.8385 | 25.1962 |
+| 0.40 | 26.8167 | 26.5942 | 26.9018 | 27.3330 |
+
+Values above are mean cooling loads in dataset units. Glazing 0.00 has 12 configurations per orientation; each other glazing group has 60. Means average across the available designs and glazing distributions.
+
+| Orientation | Count | Slope | Intercept | R-squared | RMSE |
+|---|---:|---:|---:|---:|---:|
+| 2 | 192 | 13.912094 | 21.343884 | 0.037345 | 9.403671 |
+| 3 | 192 | 14.911635 | 20.817638 | 0.045705 | 9.071361 |
+| 4 | 192 | 15.715684 | 20.796949 | 0.050067 | 9.113677 |
+| 5 | 192 | 14.732470 | 21.500723 | 0.040160 | 9.588792 |
+
+For each row, `cooling = slope * glazing + intercept`. Slopes are load units per 1.0 glazing fraction.
+
+**Answer:** Mean cooling load increases with glazing in all four orientations. Increasing glazing from 0.00 to 0.40 corresponds to an average increase of **6.54-7.98 load units**, depending on orientation. At any fixed glazing level, orientation means span about **0.44-1.76 units**. Glazing trends are more prominent than these orientation differences in the group means.
+
+However, the glazing-only models explain only **3.73-5.01%** of individual cooling-load variation. The large remaining spread means that window area alone is a weak predictor across these mixed designs. We did not establish a statistically significant orientation interaction or a causal glazing effect.
+
+![Question 2 plots](results/question2_plots.png)
+
+![Question 2 diagnostics](results/question2_diagnostics.png)
+
+![Question 2 printed metrics](results/question2_output.png)
+
+[Text output](results/question2_output.txt) | [Group statistics](results/question2_group_summary.csv) | [Fitted models](results/question2_fits.csv) | [Predictions and residuals](results/question2_predictions.csv)
+
+### Question 3: Heating and Cooling Loads
 
 | Metric | Result |
 |---|---:|
-| Configurations analyzed | 768 |
-| Mean heating load | 22.307195 |
-| Mean cooling load | 24.587760 |
-| Pearson correlation, r | 0.975862 |
-| Fitted slope | 0.920068 |
-| Fitted intercept | 4.063630 |
+| Configurations | 768 |
+| Pearson r | 0.975862 |
+| Slope | 0.920068 |
+| Intercept | 4.063630 |
 | R-squared | 0.952306 |
-| RMSE, dataset load units | 2.076251 |
-
-The fitted equation is:
+| RMSE | 2.076251 |
 
 **Cooling load = 0.920068 × heating load + 4.063630**
 
-There is a strong positive linear relationship between heating and cooling loads in the simulated configurations. The fitted line accounts for approximately 95.23% of the observed variation in cooling load. A one-unit increase in heating load corresponds to an increase of about 0.9201 units in fitted cooling load.
+**Answer:** Heating and cooling loads have a strong positive linear relationship. The fitted line describes approximately **95.23%** of cooling-load variation in this dataset. This agrees with our expected positive relationship. The residual plot shows patterns and changing spread, so the line does not capture every configuration.
 
-The RMSE is approximately 2.0763 dataset load units. This is the error on the same configurations used to fit the model; it is not a test of prediction accuracy on new buildings.
+RMSE is the error on the same data used for fitting, not a test of new-building accuracy. Correlation does not establish that heating causes cooling or vice versa. Common building features may influence both.
 
-### Printed Analysis Output
+![Question 3 plots](results/question3_plots.png)
 
-![Printed metrics for Question 3](results/question3_output.png)
+![Question 3 printed metrics](results/question3_output.png)
 
-[View the complete text output](results/question3_output.txt)
+[Text output](results/question3_output.txt) | [Predictions and residuals](results/question3_predictions.csv)
 
-### Question 3 Plots
+## Overall Conclusions
 
-![Heating versus cooling load and residual plot](results/question3_plots.png)
+The three analyses show different kinds of relationships. The height groups have substantially different average heating loads, but geometry prevents a clean comparison at equal surface area. Glazing increases average cooling load across orientations, yet glazing alone describes little of the variation between configurations. Heating load provides a much stronger linear description of cooling load within this simulation dataset.
 
-The scatterplot shows the strong upward relationship. The residuals show structure and changing spread rather than a completely random cloud around zero. A single line summarizes the overall relationship well but does not capture all variation between building configurations.
+We expected positive trends, and the results generally support those expectations. The main lesson is that a visible group trend does not guarantee an accurate prediction for an individual building. Additional measured buildings and independent validation would be needed to assess real-world prediction. To separate geometry effects, we would need designs with overlapping surface areas and comparable other features.
 
-### Questions 1 and 2
+## Presentation and Demonstration
 
-Analyses of height/surface area and glazing/orientation are planned for the next stage. No final results are reported for these questions yet.
+The final slides are in [presentation/ENGR315_Final_Presentation.pdf](presentation/ENGR315_Final_Presentation.pdf). See [the speaking script](presentation/Presentation_Script.md) and [the timed demo guide](demo/Demo_Recording_Guide.md).
 
-## Conclusions
+The team must record an actual 5-6 minute MP4 demonstration showing the repo, source code, execution of all three questions, and generated outputs. The provided guide is a recording aid, not a substitute for that recording.
 
-For Question 3, configurations with higher heating loads generally also have higher cooling loads. This supports our expected positive relationship. The correlation of 0.975862 and R-squared of 0.952306 show that a straight line provides a strong overall summary of this dataset.
+## Individual Reflections
 
-However, the residual pattern shows that the relationship is not fully described by a single line. Both loads may respond to common building-design features. These results describe simulated configurations, do not establish causation, and do not demonstrate performance on measured or unseen buildings.
+Each teammate must write their own reflection for Phase III-b. Prompts and a draft for Wyatt to personalize are in [reflections.md](reflections.md). We do not claim that any member has completed their personal reflection or delivered the presentation yet.
 
-## Actions that need to be completed
+## Actions and Status
 
-- [x] Include the original dataset with its source and attribution.
-- [x] Check the Question 3 load columns for invalid values.
-- [x] Implement and run Question 3 correlation and linear fitting.
-- [x] Print and save the calculated metrics.
-- [x] Generate the fitted-line plot and residual plot.
-- [x] Document Question 3 results, conclusions, and limitations.
-- [x] Add installation and execution instructions.
-- [ ] Confirm every teammate has accepted their collaborator invitation.
-- [ ] Review and address instructor feedback.
-- [ ] Complete Question 1: height, surface area, and heating load.
-- [ ] Complete Question 2: glazing, orientation, and cooling load.
-- [ ] Check statistical assumptions for the remaining analyses.
-- [ ] Have another teammate reproduce the results after downloading the repo.
-- [ ] Complete final conclusions across all three questions.
-- [ ] Prepare the final presentation and demonstration.
+- [x] Complete analysis code for all three questions.
+- [x] Save printed metrics, graphs, and supporting data.
+- [x] Interpret results and discuss limitations for every question.
+- [x] Add reproducible execution instructions.
+- [x] Prepare presentation slides and speaking/demo scripts.
+- [ ] Upload these final files to GitHub and verify the image links.
+- [ ] Have teammates reproduce results and rehearse.
+- [ ] Record the actual 5-6 minute MP4 code demonstration.
+- [ ] Submit the presentation PDF and demonstration MP4 to Phase III-a.
+- [ ] Present and run the code during the scheduled class session.
+- [ ] Add the original proposal and each member's personal reflection for Phase III-b.
+- [ ] Submit the final repository URL to Phase III-b.
 
-**Current limitation:** The Question 3 residual plot shows structure not captured by a simple linear fit. We will discuss this limitation when interpreting our final results.
+## References and Source Files
 
-## References/Source Files
-
-1. Tsanas, A., & Xifara, A. (2012). *Energy Efficiency*. UCI Machine Learning Repository. https://doi.org/10.24432/C51307
-
-2. Energy Efficiency dataset and download:
-   https://archive.ics.uci.edu/dataset/242/energy+efficiency
-
-3. The Energizing Engineers. *How Building Design Affects Energy Efficiency*. ENGR 315 Phase 0 Project Proposal, James Madison University.
-
-4. JMU ENGR 315 Project Description and Phase I and Phase II assignment instructions.
-
-5. Dataset license: Creative Commons Attribution 4.0 International (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/
+1. Tsanas, A., & Xifara, A. (2012). *Energy Efficiency* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C51307
+2. Dataset and original spreadsheet: https://archive.ics.uci.edu/dataset/242/energy+efficiency
+3. Dataset license: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Original data retained without modification.
+4. SciPy linear regression: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html
+5. SciPy Welch's t-test: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html
+6. The Energizing Engineers. *How Building Design Affects Energy Efficiency*, ENGR 315 Phase 0 proposal.
+7. JMU ENGR 315 project instructions and Phase III-a assignment/rubric.

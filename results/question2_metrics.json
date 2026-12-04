@@ -1,0 +1,167 @@
+{
+  "n": 768,
+  "fits": [
+    {
+      "orientation_code": 2,
+      "n": 192,
+      "slope": 13.912093663911827,
+      "intercept": 21.34388429752067,
+      "r": 0.19324961661602616,
+      "r_squared": 0.037345414322241144,
+      "rmse": 9.40367108475313
+    },
+    {
+      "orientation_code": 3,
+      "n": 192,
+      "slope": 14.911634527089047,
+      "intercept": 20.817637741046838,
+      "r": 0.2137875552508947,
+      "r_squared": 0.045705118780154486,
+      "rmse": 9.071361275161692
+    },
+    {
+      "orientation_code": 4,
+      "n": 192,
+      "slope": 15.7156841138659,
+      "intercept": 20.796949035812677,
+      "r": 0.22375591958202823,
+      "r_squared": 0.05006671154799924,
+      "rmse": 9.113677303880856
+    },
+    {
+      "orientation_code": 5,
+      "n": 192,
+      "slope": 14.73247015610649,
+      "intercept": 21.50072314049587,
+      "r": 0.20040073453025947,
+      "r_squared": 0.04016045440026783,
+      "rmse": 9.588792415800032
+    }
+  ],
+  "mean_increase_min_to_max_glazing": {
+    "2": 6.536666666666665,
+    "3": 7.652500000000003,
+    "4": 7.981000000000002,
+    "5": 6.650500000000001
+  },
+  "orientation_spread_at_each_glazing": {
+    "0.0": 1.7616666666666703,
+    "0.1": 0.4400000000000013,
+    "0.25": 0.5244999999999997,
+    "0.4": 0.7388333333333321
+  },
+  "group_summary": [
+    {
+      "orientation_code": 2,
+      "glazing_area": 0.0,
+      "count": 12,
+      "mean_cooling": 20.28,
+      "sd_cooling": 9.072186265524076
+    },
+    {
+      "orientation_code": 2,
+      "glazing_area": 0.1,
+      "count": 60,
+      "mean_cooling": 22.997666666666664,
+      "sd_cooling": 9.014580161062744
+    },
+    {
+      "orientation_code": 2,
+      "glazing_area": 0.25,
+      "count": 60,
+      "mean_cooling": 24.864166666666666,
+      "sd_cooling": 9.626663235851622
+    },
+    {
+      "orientation_code": 2,
+      "glazing_area": 0.4,
+      "count": 60,
+      "mean_cooling": 26.816666666666666,
+      "sd_cooling": 9.90848492183985
+    },
+    {
+      "orientation_code": 3,
+      "glazing_area": 0.0,
+      "count": 12,
+      "mean_cooling": 18.941666666666666,
+      "sd_cooling": 7.289585140126391
+    },
+    {
+      "orientation_code": 3,
+      "glazing_area": 0.1,
+      "count": 60,
+      "mean_cooling": 22.746,
+      "sd_cooling": 8.68517462720726
+    },
+    {
+      "orientation_code": 3,
+      "glazing_area": 0.25,
+      "count": 60,
+      "mean_cooling": 24.671666666666667,
+      "sd_cooling": 9.359846291412593
+    },
+    {
+      "orientation_code": 3,
+      "glazing_area": 0.4,
+      "count": 60,
+      "mean_cooling": 26.59416666666667,
+      "sd_cooling": 9.689244656094186
+    },
+    {
+      "orientation_code": 4,
+      "glazing_area": 0.0,
+      "count": 12,
+      "mean_cooling": 18.92083333333333,
+      "sd_cooling": 7.389448814889972
+    },
+    {
+      "orientation_code": 4,
+      "glazing_area": 0.1,
+      "count": 60,
+      "mean_cooling": 22.8125,
+      "sd_cooling": 8.72982470653218
+    },
+    {
+      "orientation_code": 4,
+      "glazing_area": 0.25,
+      "count": 60,
+      "mean_cooling": 24.8385,
+      "sd_cooling": 9.377936932059999
+    },
+    {
+      "orientation_code": 4,
+      "glazing_area": 0.4,
+      "count": 60,
+      "mean_cooling": 26.901833333333332,
+      "sd_cooling": 9.746558974128162
+    },
+    {
+      "orientation_code": 5,
+      "glazing_area": 0.0,
+      "count": 12,
+      "mean_cooling": 20.6825,
+      "sd_cooling": 9.48476014456876
+    },
+    {
+      "orientation_code": 5,
+      "glazing_area": 0.1,
+      "count": 60,
+      "mean_cooling": 23.186,
+      "sd_cooling": 9.117882262299318
+    },
+    {
+      "orientation_code": 5,
+      "glazing_area": 0.25,
+      "count": 60,
+      "mean_cooling": 25.196166666666667,
+      "sd_cooling": 9.803936444217694
+    },
+    {
+      "orientation_code": 5,
+      "glazing_area": 0.4,
+      "count": 60,
+      "mean_cooling": 27.333000000000002,
+      "sd_cooling": 10.148871240567944
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+QUESTION 2: Glazing, orientation, and cooling load
+======================================================================
+Configurations analyzed: 768
+Mean cooling load by glazing area and orientation code:
+orientation_code         2         3         4         5
+glazing_area                                            
+0.00             20.280000 18.941667 18.920833 20.682500
+0.10             22.997667 22.746000 22.812500 23.186000
+0.25             24.864167 24.671667 24.838500 25.196167
+0.40             26.816667 26.594167 26.901833 27.333000
+
+Linear models: cooling = slope * glazing + intercept
+ orientation_code   n     slope  intercept        r  r_squared     rmse
+                2 192 13.912094  21.343884 0.193250   0.037345 9.403671
+                3 192 14.911635  20.817638 0.213788   0.045705 9.071361
+                4 192 15.715684  20.796949 0.223756   0.050067 9.113677
+                5 192 14.732470  21.500723 0.200401   0.040160 9.588792
+
+Orientation 2: mean increase from glazing 0.00 to 0.40 = 6.536667
+Orientation 3: mean increase from glazing 0.00 to 0.40 = 7.652500
+Orientation 4: mean increase from glazing 0.00 to 0.40 = 7.981000
+Orientation 5: mean increase from glazing 0.00 to 0.40 = 6.650500
+
+Conclusion: Mean cooling load increases with glazing in every orientation.
+Orientation differences in group means are smaller than the glazing change.
+Glazing alone explains only a small share of individual cooling-load variation.
+Group means average over other designs and glazing distributions.
+No claim of a causal effect or a statistically significant orientation interaction.
+Orientation uses source category codes. Glazing uses the source area fraction.
+Cooling load uses original dataset units.

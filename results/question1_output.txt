@@ -1,0 +1,24 @@
+QUESTION 1: Height, surface area, and heating load
+======================================================================
+Configurations analyzed: 768
+
+  height  count  mean_heating  sd_heating
+3.500000    384     13.338505    2.671757
+7.000000    384     31.275885    5.954589
+
+Mean difference (higher minus lower): 17.937380
+Percent difference relative to lower group: 134.48%
+Exploratory Welch t: 53.857127
+Exploratory p-value: 2.336039e-217
+H0: mean heating loads are equal. Ha: the means differ. Alpha = 0.05.
+Under independent-sample assumptions: reject H0.
+Shared surface-area values between height groups: 0
+
+Height 3.5: slope=0.030480, R2=0.228442, RMSE=2.343770
+Height 7: slope=0.057104, R2=0.215239, RMSE=5.268104
+
+Conclusion: Higher-height configurations have higher average heating load.
+Height and surface area cannot be isolated at a common area in this dataset.
+Repeated building shapes violate simple independence assumptions.
+The t-test is exploratory, not evidence of an independent causal height effect.
+Loads and design-variable axes use the original dataset units.
