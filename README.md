@@ -172,22 +172,23 @@ The team must record an actual 5-6 minute MP4 demonstration showing the repo, so
 
 ## Individual Reflections
 
-Each teammate must write their own reflection for Phase III-b. Prompts and a draft for Wyatt to personalize are in [reflections.md](reflections.md). We do not claim that any member has completed their personal reflection or delivered the presentation yet.
+Individual reflections from Wyatt Price, Bryson Vaughan, and Luke Cianciotti are available in [reflections.md](reflections.md).
+
+## Project Documents
+
+- [Original Phase 0 Proposal](<ENGR315_Phase0_Energy_Efficiency_Proposal (1).pdf>)
+- [Final Presentation](presentation/ENGR315_Final_Presentation.pdf)
 
 ## Actions and Status
 
 - [x] Complete analysis code for all three questions.
-- [x] Save printed metrics, graphs, and supporting data.
-- [x] Interpret results and discuss limitations for every question.
-- [x] Add reproducible execution instructions.
-- [x] Prepare presentation slides and speaking/demo scripts.
-- [ ] Upload these final files to GitHub and verify the image links.
-- [ ] Have teammates reproduce results and rehearse.
-- [ ] Record the actual 5-6 minute MP4 code demonstration.
-- [ ] Submit the presentation PDF and demonstration MP4 to Phase III-a.
-- [ ] Present and run the code during the scheduled class session.
-- [ ] Add the original proposal and each member's personal reflection for Phase III-b.
-- [ ] Submit the final repository URL to Phase III-b.
+- [x] Include the dataset, dependencies, and execution instructions.
+- [x] Include printed metrics, plots, and supporting results.
+- [x] Explain conclusions and limitations for all three questions.
+- [x] Upload the presentation and original proposal.
+- [x] Include separately identified individual reflections.
+- [x] Verify the README file links and images.
+- [x] Submit the final repository URL to Canvas Phase III-b.
 
 ## References and Source Files
 
